@@ -1,0 +1,100 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #1f2937;
+  background: #f5f7fb;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-sidebar {
+  border-right: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+
+.app-brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  height: 64px;
+  padding: 0 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.app-brand__logo {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  color: #ffffff;
+  font-weight: 700;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  border-radius: 10px;
+  place-items: center;
+}
+
+.app-brand__name {
+  font-weight: 700;
+}
+
+.app-brand__desc {
+  margin-top: 2px;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.app-menu {
+  border-right: none;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+
+.app-header__title {
+  font-weight: 700;
+}
+
+.app-header__subtitle {
+  margin-top: 4px;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.app-main {
+  padding: 24px;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.page-card {
+  border-radius: 12px;
+}
+
+.page-title {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.page-description {
+  margin: 0 0 24px;
+  color: #6b7280;
+}

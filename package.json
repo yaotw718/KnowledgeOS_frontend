@@ -1,0 +1,12 @@
+{
+  "name": "knowledgeos-frontend",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.3.4",
+  "scripts": {
+    "dev": "pnpm --filter @knowledgeos/web dev",
+    "build": "pnpm --filter @knowledgeos/web build",
+    "typecheck": "pnpm --filter @knowledgeos/web typecheck",
+    "preview": "pnpm --filter @knowledgeos/web preview"
+  }
+}
