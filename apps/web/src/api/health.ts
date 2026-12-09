@@ -5,6 +5,7 @@ export interface HealthData {
   service: string
   status: string
   version: string
+  database: string
 }
 
 export async function checkHealth() {

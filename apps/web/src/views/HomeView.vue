@@ -40,15 +40,38 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { isAxiosError } from 'axios'
 
 import { checkHealth } from '@/api/health'
 
 const checking = ref(false)
 const healthy = ref(false)
+const degraded = ref(false)
 const healthDetail = ref('')
 
-const healthText = computed(() => (healthy.value ? '后端连接正常' : '后端未连接'))
-const healthTagType = computed(() => (healthy.value ? 'success' : 'info'))
+const healthText = computed(() => {
+  if (healthy.value) {
+    return '后端连接正常'
+  }
+
+  if (degraded.value) {
+    return '后端在线，数据库不可用'
+  }
+
+  return '后端未连接'
+})
+
+const healthTagType = computed(() => {
+  if (healthy.value) {
+    return 'success'
+  }
+
+  if (degraded.value) {
+    return 'warning'
+  }
+
+  return 'info'
+})
 
 async function loadHealth() {
   checking.value = true
@@ -56,10 +79,15 @@ async function loadHealth() {
   try {
     const result = await checkHealth()
     healthy.value = result.data.status === 'ok'
-    healthDetail.value = `${result.data.service} ${result.data.version}`
-  } catch {
+    degraded.value = false
+    healthDetail.value = `${result.data.service} ${result.data.version} · 数据库 ${result.data.database}`
+  } catch (error) {
     healthy.value = false
-    healthDetail.value = '请确认后端已在 http://localhost:8080 启动'
+    // 503 说明后端进程活着，只是依赖挂了 —— 和“连不上后端”是两种故障。
+    degraded.value = isAxiosError(error) && error.response?.status === 503
+    healthDetail.value = degraded.value
+      ? '请求已到达后端，但数据库不可用，请检查 MySQL 是否启动'
+      : '请确认后端已在 http://localhost:8080 启动'
   } finally {
     checking.value = false
   }
