@@ -73,6 +73,19 @@ const rules = computed<FormRules>(() => {
     password: [
       { required: true, message: '请输入密码', trigger: 'blur' },
       { min: 8, message: '密码至少 8 位', trigger: 'blur' },
+      {
+        // 密码不做 trim，只在提交前把「首尾多了空格」这件事明确告诉用户，
+        // 否则会被后端笼统地报成凭据错误，根本看不出原因。
+        validator: (_rule: unknown, value: string, callback: (error?: Error) => void) => {
+          if (value && value !== value.trim()) {
+            callback(new Error('密码首尾不能包含空格'))
+            return
+          }
+
+          callback()
+        },
+        trigger: 'blur',
+      },
     ],
   }
 
@@ -135,6 +148,14 @@ function resolveErrorMessage(error: unknown) {
 
     if (payload?.code === 40102) {
       return '邮箱或密码不正确'
+    }
+
+    if (payload?.code === 40010) {
+      return '密码首尾不能包含空格，请检查'
+    }
+
+    if (payload?.code === 40011) {
+      return '密码过长，最多 72 字节'
     }
 
     if (payload?.message) {
