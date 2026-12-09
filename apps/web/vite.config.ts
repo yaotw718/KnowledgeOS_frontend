@@ -12,6 +12,9 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    // 默认只绑 IPv6 的 ::1，导致解析 localhost 到 127.0.0.1 的客户端连不上并白屏。
+    // '::' 在 Windows 上是双栈监听，IPv4 与 IPv6 都能访问。
+    host: '::',
     proxy: {
       '/api': {
         target: 'http://localhost:8080',
